@@ -1,15 +1,11 @@
 
 import { apiFetch } from './apiFetch';
+import { API_BASE_URL } from '../api/config';
 
 // ==========================================
 // AROMAESENCIAL
 // SERVICIO API DE PRODUCTOS Y CATEGORÍAS
 // ==========================================
-
-const API_BASE_URL = (
-  process.env.REACT_APP_API_URL ||
-  'http://localhost:8080/api/v1'
-).replace(/\/+$/, '');
 
 // ==========================================
 // MANEJO DE ERRORES

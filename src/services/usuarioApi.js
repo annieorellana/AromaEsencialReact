@@ -1,6 +1,7 @@
 import { apiFetch } from './apiFetch';
+import { urlApi } from '../api/config';
 
-const API_URL = 'http://localhost:8080/api/v1/usuarios';
+const API_URL = urlApi('usuarios');
 
 export async function obtenerUsuariosAPI() {
 

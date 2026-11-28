@@ -6,18 +6,14 @@ import {
 } from './authService';
 
 import { apiFetch } from './apiFetch';
+import { urlApi } from '../api/config';
 
 // ==========================================
 // AROMAESENCIAL - SERVICIO DE BOLETAS
 // ==========================================
 
-const API_BASE = (
-  process.env.REACT_APP_API_URL ||
-  'http://localhost:8080/api/v1'
-).replace(/\/+$/, '');
-
-const API_BOLETAS = `${API_BASE}/boletas`;
-const API_PRODUCTOS = `${API_BASE}/productos`;
+const API_BOLETAS = urlApi('boletas');
+const API_PRODUCTOS = urlApi('productos');
 
 export const EVENTO_ORDENES =
   'aromaesencial-ordenes-actualizadas';

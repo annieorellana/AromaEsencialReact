@@ -1,5 +1,7 @@
 
-const API_URL = 'http://localhost:8080/api/v1/auth';
+import { API_AUTH_URL } from '../api/config';
+
+const API_URL = API_AUTH_URL;
 
 // Conectar el login de React con Spring Boot
 export async function iniciarSesionAPI(correo, password) {
@@ -124,7 +126,7 @@ export async function renovarSesionAPI() {
 
 export async function cerrarSesionAPI() {
   const respuesta = await fetch(
-    'http://localhost:8080/api/v1/auth/logout',
+    `${API_URL}/logout`,
     {
       method: 'POST',
       credentials: 'include'

@@ -1,16 +1,12 @@
 
 import { apiFetch } from './apiFetch';
+import { urlApi } from '../api/config';
 
 // ==========================================
 // CONFIGURACIÓN DE API
 // ==========================================
 
-const API_BASE = (
-  process.env.REACT_APP_API_URL ||
-  'http://localhost:8080/api/v1'
-).replace(/\/+$/, '');
-
-const API_URL = `${API_BASE}/usuarios`;
+const API_URL = urlApi('usuarios');
 
 // ==========================================
 // FUNCIÓN GENERAL PARA PETICIONES HTTP
