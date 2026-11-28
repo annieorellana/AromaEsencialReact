@@ -1,76 +1,89 @@
-Pruebas unitarias y cobertura de código
+# AromaEsencial — Frontend React
 
-El proyecto **AromaEsencial** incorpora pruebas unitarias para verificar el funcionamiento de diferentes componentes y servicios de la aplicación React.
+Cliente React de la tienda de perfumes **AromaEsencial** · DSY1104 Desarrollo Fullstack II · Evaluación Parcial 3.
+Backend: repositorio `AromaEsencialBackend`.
 
-Herramientas utilizadas
+**Stack:** React 19 · React Router 7 · React-Bootstrap 5 · Recharts · Jasmine + Karma + React Testing Library · Chrome Headless.
 
-- **Jasmine:** framework utilizado para definir y ejecutar los casos de prueba.
-- **Karma:** herramienta encargada de ejecutar las pruebas en el navegador.
-- **Chrome Headless:** navegador utilizado para ejecutar las pruebas automáticamente.
-- **React Testing Library:** biblioteca utilizada para probar componentes React.
+Equipo de 4 integrantes, con autorización del docente. La evidencia de autorización se solicita en `Proyecto/evidencias/`; no se inventa fecha ni contenido.
 
-Ejecución de las pruebas
+## Ejecución
 
-Para ejecutar las pruebas, abrir una terminal en la carpeta principal del proyecto y utilizar el siguiente comando:
-
-```bash
-npm test
+```powershell
+npm ci
+Copy-Item .env.example .env   # opcional: cambiar la URL del backend
+npm start
 ```
 
-En Windows, si PowerShell bloquea la ejecución de npm, utilizar en cmd:
+La variable `REACT_APP_API_URL` se lee al compilar. El valor por defecto es `http://localhost:8080/api/v1`.
+Después de modificar `.env` hay que reiniciar `npm start`. El archivo `.env` está ignorado por Git; `.env.example` es la plantilla versionada.
 
-```bash
+## Integración con el backend
+
+- `src/api/config.js`: única definición de la URL base (`API_BASE_URL`, `API_AUTH_URL`, `urlApi`).
+- `src/api/httpClient.js`: `apiFetch` agrega `Authorization: Bearer <token>`, envía `credentials: 'include'` y renueva el JWT una vez ante un `401`.
+- `src/services/apiFetch.js`: re-export de compatibilidad para los servicios existentes.
+- `src/services/authApi.js`, `CatalogoApi.js`, `orderService.js`, `usuariosApi.js`, `usuarioApi.js`: consumen la configuración centralizada.
+
+La sesión vive en un único `AuthProvider` (`src/context/AuthContext.jsx`); `useAuth`, `MainLayout`, `RutaProtegida`, barras laterales y `Checkout` comparten ese estado. Los roles del backend `ADMINISTRADOR`, `VENDEDOR` y `CLIENTE` se normalizan a `admin`, `vendedor` y `cliente`. Un rol ausente es `null`, nunca `cliente`.
+
+Detalle de rutas, matriz de permisos y flujo de renovación: `docs/INTEGRACION_API.md` y `docs/SESION_ROLES.md`.
+
+## Pruebas y verificación
+
+```powershell
 npm test
+npm run build
 ```
 
-### Resultados obtenidos
+Resultado real de la verificación final:
 
-Las pruebas fueron ejecutadas el 18 de octubre de 2026, obteniendo los siguientes resultados:
-
-| Indicador | Resultado |
+| Comando | Resultado |
 |---|---|
-| Pruebas ejecutadas | 10 |
-| Pruebas aprobadas | 10 |
-| Pruebas fallidas | 0 |
-| Porcentaje de aprobación | 100 % |
+| `npm test` | `TOTAL: 22 SUCCESS` |
+| `npm run build` | `Compiled successfully.` |
 
-**Resultado de la terminal:**
+Cobertura informada por Karma en esa misma ejecución:
 
-```text
-Chrome Headless: Executed 10 of 10 SUCCESS
-TOTAL: 10 SUCCESS
-```
-
-Cobertura de código
-
-El reporte generado por Karma presentó los siguientes porcentajes:
-
-| Tipo de cobertura | Porcentaje |
+| Indicador | Valor |
 |---|---:|
-| Sentencias (Statements) | 71,33 % |
-| Ramas (Branches) | 66,66 % |
-| Funciones (Functions) | 66,03 % |
-| Líneas (Lines) | 71,91 % |
+| Statements | 65,03 % (266/409) |
+| Branches | 58,21 % (202/347) |
+| Functions | 66,98 % (71/106) |
+| Lines | 64,95 % (265/408) |
 
-La cobertura de líneas alcanzó un **71,91 %** del código incluido en el reporte.
+Las salidas completas quedaron fuera del repositorio, en `C:\Proyectos\AromaEsencial\`:
 
-Áreas evaluadas
+- `frontend-test-reportes-categoria.txt`
+- `frontend-build-reportes-categoria.txt`
+- `frontend-npm-ci.txt` (`added 1448 packages`; `38 vulnerabilities (9 low, 9 moderate, 20 high)` informadas por npm, sin corregir en este bloque)
 
-Las pruebas implementadas se encuentran organizadas en la carpeta `src/__tests__`:
+Archivos de prueba:
 
-- `componentesAtomsMolecules.test.js`: pruebas de componentes básicos y moléculas.
-- `componentesOrganisms.test.js`: pruebas de componentes organismos.
-- `cartServiceComplete.test.js`: pruebas de funcionalidades del carrito.
-- `serviciosCore.test.js`: pruebas de autenticación y gestión de productos.
+- `componentesAtomsMolecules.test.js`: componentes básicos y moléculas.
+- `componentesOrganisms.test.js`: organismos del catálogo.
+- `cartServiceComplete.test.js`: carrito.
+- `serviciosCore.test.js`: autenticación JWT y productos.
+- `sesionYRoles.test.js`: proveedor único, rutas protegidas, menús por rol y renovación ante 401.
+- `reportesYCategoria.test.js`: métricas de reportes, `categoriaNombre` y validación de contraseña 8–72.
 
-Propuestas de mejora
+Detalle y trazabilidad: `docs/PRUEBAS.md`.
 
-Aunque las 10 pruebas se ejecutaron correctamente, todavía existen partes del código que no están cubiertas.
+## Equipo
 
-Como futuras mejoras se propone ampliar las pruebas de operaciones CRUD de productos, validaciones de formularios, gestión de órdenes y escenarios alternativos de los servicios.
+| Integrante | Responsable principal |
+|---|---|
+| Anastasia Orellana | Base del backend y README |
+| Tamara Gutiérrez | Integración React–Spring del catálogo, CRUD de usuarios y pruebas |
+| Martina Aedo | Boletas/órdenes, vista vendedor, dashboard, PRs y merges |
+| Natalia Yañez | JWT, seguridad por roles, sesiones y rutas protegidas |
 
-Conclusión
+La trazabilidad de autores también está en `.mailmap` y en `docs/DIVISION_EQUIPO.md`. Natalia expone en la presentación JWT, seguridad por roles, sesiones y rutas protegidas.
 
-La implementación de pruebas unitarias permitió verificar las funcionalidades evaluadas de AromaEsencial y comprobar que los 10 casos ejecutados finalizaron correctamente.
+## Documentación
 
-Los resultados obtenidos representan un avance en el aseguramiento de la calidad del software y permiten identificar oportunidades para mejorar la cobertura en futuras versiones del proyecto.
+- `docs/INTEGRACION_API.md`
+- `docs/SESION_ROLES.md`
+- `docs/PRUEBAS.md`
+- `docs/DIVISION_EQUIPO.md`
+- `docs/MANUAL_USUARIO_2_2.md` (flujos reales; capturas pendientes marcadas explícitamente)
