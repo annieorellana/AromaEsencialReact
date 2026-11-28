@@ -145,7 +145,9 @@ function NavbarPrincipal({
           to={
             esVendedor
               ? '/vendedor/productos'
-              : '/'
+              : esAdmin
+                ? '/admin'
+                : '/'
           }
           className="marca-aroma"
         >
@@ -176,7 +178,10 @@ function NavbarPrincipal({
 
           {esVendedor ? (
 
-            <Nav className="me-auto">
+            <Nav
+              className="me-auto"
+              aria-label="Navegación vendedor"
+            >
 
               <Nav.Link
                 as={Link}
@@ -194,13 +199,64 @@ function NavbarPrincipal({
 
             </Nav>
 
+          ) : esAdmin ? (
+
+            /* ===============================
+               MENÚ ADMINISTRADOR
+               =============================== */
+
+            <Nav
+              className="me-auto"
+              aria-label="Navegación administrador"
+            >
+
+              <Nav.Link
+                as={Link}
+                to="/admin"
+              >
+                Dashboard
+              </Nav.Link>
+
+              <Nav.Link
+                as={Link}
+                to="/admin/productos"
+              >
+                Productos
+              </Nav.Link>
+
+              <Nav.Link
+                as={Link}
+                to="/admin/ordenes"
+              >
+                Órdenes
+              </Nav.Link>
+
+              <Nav.Link
+                as={Link}
+                to="/admin/reportes"
+              >
+                Reportes
+              </Nav.Link>
+
+              <Nav.Link
+                as={Link}
+                to="/admin/usuarios"
+              >
+                Usuarios
+              </Nav.Link>
+
+            </Nav>
+
           ) : (
 
             /* ===============================
                MENÚ PÚBLICO
                =============================== */
 
-            <Nav className="me-auto">
+            <Nav
+              className="me-auto"
+              aria-label="Navegación pública"
+            >
 
               <Nav.Link
                 as={Link}
@@ -265,7 +321,7 @@ function NavbarPrincipal({
                 CARRITO
                ================================= */}
 
-            {!esVendedor && (
+            {!esVendedor && !esAdmin && (
 
               <Nav.Link
                 as={Link}
