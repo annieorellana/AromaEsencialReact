@@ -14,6 +14,10 @@ import TablaProductosSeller
 import useProductos
   from '../../hooks/useProductos';
 
+import {
+  categoriaProducto
+} from '../../utils/categoriaProducto';
+
 function SellerProductos() {
   const productos =
     useProductos();
@@ -29,7 +33,7 @@ function SellerProductos() {
         `
           ${producto.codigo}
           ${producto.nombre}
-          ${producto.categoria}
+          ${categoriaProducto(producto)}
         `
           .toLowerCase()
           .includes(

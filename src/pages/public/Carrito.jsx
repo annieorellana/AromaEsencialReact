@@ -11,6 +11,10 @@ import {
 
 import { Link, useNavigate } from 'react-router-dom';
 
+import {
+  categoriaProducto
+} from '../../utils/categoriaProducto';
+
 // Cupones de descuento
 const cupones = {
   AROMA10: 0.10,
@@ -126,7 +130,7 @@ function Carrito({ carrito, cambiarCantidad, eliminarProducto }) {
                       <h5>{producto.nombre}</h5>
 
                       <p className="text-muted mb-1">
-                        {producto.categoria}
+                        {categoriaProducto(producto)}
                       </p>
 
                       <strong>

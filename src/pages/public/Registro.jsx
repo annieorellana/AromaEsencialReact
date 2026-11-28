@@ -20,6 +20,10 @@ import {
   validarDominioCorreo
 } from '../../services/authService';
 
+import {
+  validarLongitudPassword
+} from '../../utils/validarPassword';
+
 // REGIONES Y COMUNAS
 const regionesComunas = {
   'Región Metropolitana de Santiago': [
@@ -210,23 +214,14 @@ function Registro() {
       return;
     }
 
-    // CONTRASEÑA
-    if (!datos.password) {
-      setError(
-        'La contraseña es obligatoria.'
+    // CONTRASEÑA (8 a 72 caracteres, igual que el backend)
+    const errorPassword =
+      validarLongitudPassword(
+        datos.password
       );
 
-      return;
-    }
-
-    if (
-      datos.password.length < 8 ||
-      datos.password.length > 128
-    ) {
-      setError(
-        'La contraseña debe tener entre 8 y 128 caracteres.'
-      );
-
+    if (errorPassword) {
+      setError(errorPassword);
       return;
     }
 
@@ -506,12 +501,12 @@ function Registro() {
                         value={datos.password}
                         onChange={handleChange}
                         minLength={8}
-                        maxLength={128}
+                        maxLength={72}
                         required
                       />
 
                       <Form.Text className="text-muted">
-                        Entre 8 y 128 caracteres.
+                        Entre 8 y 72 caracteres.
                       </Form.Text>
 
                     </Form.Group>
@@ -531,7 +526,7 @@ function Registro() {
                         value={datos.confirmarPassword}
                         onChange={handleChange}
                         minLength={8}
-                        maxLength={128}
+                        maxLength={72}
                         required
                       />
 

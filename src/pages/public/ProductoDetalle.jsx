@@ -18,6 +18,10 @@ import {
   useParams
 } from 'react-router-dom';
 
+import {
+  categoriaProducto
+} from '../../utils/categoriaProducto';
+
 import Price from '../../components/atoms/Price';
 import useProductos from '../../hooks/useProductos';
 
@@ -108,7 +112,8 @@ function ProductoDetalle({ onAgregar }) {
     .filter(
       (item) =>
         String(item.id) !== String(producto.id) &&
-        item.categoria === producto.categoria
+        categoriaProducto(item) ===
+          categoriaProducto(producto)
     )
     .slice(0, 3);
 
@@ -224,7 +229,7 @@ function ProductoDetalle({ onAgregar }) {
             bg="secondary"
             className="mb-3"
           >
-            {producto.categoria}
+            {categoriaProducto(producto)}
           </Badge>
 
           {' '}
@@ -292,7 +297,7 @@ function ProductoDetalle({ onAgregar }) {
 
           <p>
             <strong>Categoría:</strong>{' '}
-            {producto.categoria}
+            {categoriaProducto(producto)}
           </p>
 
           <p>

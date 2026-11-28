@@ -4,6 +4,7 @@ import TablaResponsiva from '../../molecules/admin/TablaResponsiva';
 import Button from '../../atoms/Button';
 import Badge from '../../atoms/Badge';
 import { dinero } from '../../../utils/adminFormato';
+import { categoriaProducto } from '../../../utils/categoriaProducto';
 
 // `criticosIds` proviene de obtenerProductosStockCritico() (productoService): aquí no se recalcula.
 function TablaProductos({ productos, criticosIds = new Set(), onEliminar }) {
@@ -13,7 +14,7 @@ function TablaProductos({ productos, criticosIds = new Set(), onEliminar }) {
       vacio={productos.length === 0} mensajeVacio="No hay productos que coincidan.">
       {productos.map((p) => (
         <tr key={p.id}>
-          <td>{p.codigo}</td><td>{p.nombre}</td><td>{p.categoria}</td>
+          <td>{p.codigo}</td><td>{p.nombre}</td><td>{categoriaProducto(p)}</td>
           <td className="text-end">{dinero(p.precio)}</td>
           <td className="text-end">{p.stock} {criticosIds.has(p.id) && <Badge bg="danger">Crítico</Badge>}</td>
           <td>{p.oferta ? <Badge bg="warning">Oferta</Badge> : '—'}</td>

@@ -12,6 +12,10 @@ import ProductList from '../../components/organisms/ProductList';
 
 import useProductos from '../../hooks/useProductos';
 
+import {
+  categoriaProducto
+} from '../../utils/categoriaProducto';
+
 function CategoriaDetalle({ onAgregar }) {
 
   // Obtener categoría desde la URL
@@ -30,9 +34,7 @@ function CategoriaDetalle({ onAgregar }) {
     (producto) => {
 
       const nombreCategoria = String(
-        producto.categoriaNombre ||
-        producto.categoria ||
-        ''
+        categoriaProducto(producto)
       ).trim().toLowerCase();
 
       return nombreCategoria === categoriaActual;

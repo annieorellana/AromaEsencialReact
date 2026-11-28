@@ -18,6 +18,10 @@ import useProductos
   from '../../hooks/useProductos';
 
 import {
+  categoriaProducto
+} from '../../utils/categoriaProducto';
+
+import {
   eliminarProductoApi
 } from '../../services/CatalogoApi';
 
@@ -73,8 +77,7 @@ function AdminProductos() {
       ...producto,
 
       categoria:
-        producto.categoriaNombre ||
-        producto.categoria ||
+        categoriaProducto(producto) ||
         'Sin categoría'
 
     })

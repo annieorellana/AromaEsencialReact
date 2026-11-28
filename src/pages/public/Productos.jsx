@@ -10,6 +10,10 @@ import {
 import ProductList from '../../components/organisms/ProductList';
 import useProductos from '../../hooks/useProductos';
 
+import {
+  categoriaProducto
+} from '../../utils/categoriaProducto';
+
 function Productos({ onAgregar }) {
   const productos = useProductos();
 
@@ -25,7 +29,7 @@ function Productos({ onAgregar }) {
 
       const coincideCategoria =
         categoria === '' ||
-        producto.categoria === categoria;
+        categoriaProducto(producto) === categoria;
 
       return coincideNombre && coincideCategoria;
     })

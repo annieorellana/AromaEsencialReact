@@ -14,6 +14,10 @@ import {
   dinero
 } from '../../../utils/adminFormato';
 
+import {
+  categoriaProducto
+} from '../../../utils/categoriaProducto';
+
 function TablaProductosSeller({
   productos = []
 }) {
@@ -57,7 +61,7 @@ function TablaProductosSeller({
             </td>
 
             <td>
-              {producto.categoria}
+              {categoriaProducto(producto)}
             </td>
 
             <td className="text-end">

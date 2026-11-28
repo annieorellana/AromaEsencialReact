@@ -18,6 +18,10 @@ import {
 import Price
   from '../../components/atoms/Price';
 
+import {
+  categoriaProducto
+} from '../../utils/categoriaProducto';
+
 import useProductos
   from '../../hooks/useProductos';
 
@@ -104,8 +108,8 @@ function SellerProductoDetalle() {
         (item) =>
           String(item.id) !==
             String(producto.id) &&
-          item.categoria ===
-            producto.categoria
+          categoriaProducto(item) ===
+            categoriaProducto(producto)
       )
       .slice(
         0,
@@ -255,7 +259,7 @@ function SellerProductoDetalle() {
             bg="secondary"
             className="mb-3"
           >
-            {producto.categoria}
+            {categoriaProducto(producto)}
           </Badge>
 
           {' '}
@@ -348,7 +352,7 @@ function SellerProductoDetalle() {
             <strong>
               Categoría:
             </strong>{' '}
-            {producto.categoria}
+            {categoriaProducto(producto)}
           </p>
 
           <p>

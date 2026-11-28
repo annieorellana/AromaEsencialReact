@@ -15,6 +15,10 @@ import { Link } from 'react-router-dom';
 import useProductos from '../../hooks/useProductos';
 import Price from '../../components/atoms/Price';
 
+import {
+  categoriaProducto
+} from '../../utils/categoriaProducto';
+
 function Home() {
 
   // ==========================================
@@ -352,7 +356,7 @@ function Home() {
                     <div className="mb-2">
 
                       <Badge bg="secondary">
-                        {producto.categoria}
+                        {categoriaProducto(producto)}
                       </Badge>
 
                       {producto.oferta && (

@@ -15,6 +15,10 @@ import {
   normalizarRol
 } from '../../services/authService';
 
+import {
+  validarLongitudPassword
+} from '../../utils/validarPassword';
+
 function Login() {
   const navigate = useNavigate();
   const [correo, setCorreo] = useState('');
@@ -43,13 +47,11 @@ function Login() {
       return;
     }
 
-    if (!password) {
-      setError('La contraseña es obligatoria.');
-      return;
-    }
+    const errorPassword =
+      validarLongitudPassword(password);
 
-    if (password.length > 128) {
-      setError('La contraseña es demasiado larga.');
+    if (errorPassword) {
+      setError(errorPassword);
       return;
     }
 

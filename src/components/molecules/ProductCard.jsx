@@ -8,9 +8,12 @@ import Price from '../atoms/Price';
 import ProductImage from '../atoms/ProductImage';
 import Badge from '../atoms/Badge';
 
+import {
+  categoriaProducto
+} from '../../utils/categoriaProducto';
+
 function ProductCard({ producto, onAgregar }) {
-  const categoria =
-    producto.categoriaNombre || producto.categoria || '';
+  const categoria = categoriaProducto(producto);
 
   const stock = Number(producto.stock ?? 0);
 
