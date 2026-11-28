@@ -7,6 +7,7 @@ import {
 
 import {
   obtenerSesion,
+  haySesionGuardada,
   renovarSesion,
   cerrarSesionCompleta,
   normalizarRol,
@@ -69,11 +70,13 @@ function useAuth() {
         // una sesión con JWT vigente.
         let sesion = obtenerSesion();
 
-        if (!sesion) {
+        if (
+          !sesion &&
+          haySesionGuardada()
+        ) {
 
-          // Si no existe un JWT vigente,
-          // intentar recuperar la sesión
-          // mediante la cookie HttpOnly.
+          // Solo intentar recuperar la sesión mediante
+          // la cookie HttpOnly si antes hubo un login.
           sesion = await renovarSesion();
 
         }

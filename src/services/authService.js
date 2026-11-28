@@ -152,18 +152,38 @@ export function obtenerToken() {
     CLAVE_TOKEN
   );
 
-  const exp = leerClaims(
-    token || ''
-  )?.exp;
+  if (!token) {
+    return null;
+  }
+
+  const claims = leerClaims(token);
+
+  // Un token sin claims legibles se entrega al backend
+  // para que sea él quien lo valide. Las sesiones reales
+  // siempre se guardan con un JWT firmado y con `exp`.
+  if (!claims || claims.exp === undefined) {
+    return token;
+  }
 
   // Si está vencido o por vencer,
   // apiFetch intentará renovarlo.
   return (
-    token &&
-    Number(exp) * 1000 > Date.now() + 5000
+    Number(claims.exp) * 1000 >
+    Date.now() + 5000
   )
     ? token
     : null;
+}
+
+/**
+ * Indica si existe un perfil guardado de un inicio de sesión anterior.
+ * Evita enviar peticiones de renovación en visitas anónimas.
+ */
+export function haySesionGuardada() {
+  return (
+    Boolean(sessionStorage.getItem(CLAVE_TOKEN)) ||
+    leerJSON(localStorage, CLAVE_PERFIL) !== null
+  );
 }
 
 // ==========================================

@@ -1,3 +1,5 @@
+const webpack = require('webpack');
+
 module.exports = function (config) {
   config.set({
     frameworks: ['jasmine'],
@@ -12,6 +14,17 @@ module.exports = function (config) {
 
     webpack: {
       mode: 'development',
+
+      // Los servicios leen process.env.REACT_APP_API_URL. En el navegador
+      // (Karma) esa variable debe sustituirse en tiempo de compilación.
+      plugins: [
+        new webpack.DefinePlugin({
+          'process.env': JSON.stringify({
+            NODE_ENV: 'test',
+            REACT_APP_API_URL: 'http://localhost:8080/api/v1'
+          })
+        })
+      ],
 
       module: {
         rules: [

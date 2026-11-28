@@ -5,6 +5,7 @@ import {
   iniciarSesion,
   obtenerSesion,
   obtenerToken,
+  guardarSesionAPI,
   cerrarSesion,
   estaAutenticado
 } from '../services/authService';
@@ -19,8 +20,20 @@ describe('Pruebas de Servicios: autenticación JWT y productos', () => {
 
   let fetchOriginal;
 
+  // JWT de prueba con la misma forma que emite Spring Boot.
+  function jwtDePrueba(correo, rol) {
+    const payload = {
+      sub: correo,
+      rol,
+      exp: Math.floor(Date.now() / 1000) + 3600
+    };
+
+    return `header.${btoa(JSON.stringify(payload))}.firma`;
+  }
+
   beforeEach(() => {
     localStorage.clear();
+    sessionStorage.clear();
 
     fetchOriginal = window.fetch;
   });
@@ -29,6 +42,7 @@ describe('Pruebas de Servicios: autenticación JWT y productos', () => {
     window.fetch = fetchOriginal;
 
     localStorage.clear();
+    sessionStorage.clear();
   });
 
   // ==========================================
@@ -79,14 +93,21 @@ describe('Pruebas de Servicios: autenticación JWT y productos', () => {
         normalizarRol('cliente')
       ).toBe('cliente');
 
+      // Un rol ausente no debe convertirse en CLIENTE:
+      // RutaProtegida y las órdenes deben rechazarlo.
       expect(
         normalizarRol()
-      ).toBe('cliente');
+      ).toBeNull();
 
       // SIMULAR RESPUESTA DEL BACKEND
 
+      const tokenDePrueba = jwtDePrueba(
+        'martina.test@gmail.com',
+        'ADMINISTRADOR'
+      );
+
       const respuestaLogin = {
-        token: 'jwt-token-de-prueba',
+        token: tokenDePrueba,
         id: 1,
         nombre: 'Martina',
         apellido: 'Aedo',
@@ -142,7 +163,7 @@ describe('Pruebas de Servicios: autenticación JWT y productos', () => {
       // VERIFICAR TOKEN
 
       expect(obtenerToken()).toBe(
-        'jwt-token-de-prueba'
+        tokenDePrueba
       );
 
       // VERIFICAR SESIÓN
@@ -248,6 +269,15 @@ describe('Pruebas de Servicios: autenticación JWT y productos', () => {
         });
 
       window.fetch = fetchSimulado;
+
+      // Las escrituras del catálogo requieren rol ADMINISTRADOR.
+      guardarSesionAPI({
+        token: jwtDePrueba('admin@duoc.cl', 'ADMINISTRADOR'),
+        id: 99,
+        nombre: 'Admin',
+        correo: 'admin@duoc.cl',
+        rol: 'ADMINISTRADOR'
+      });
 
       // CREAR PRODUCTO
 
