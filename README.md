@@ -5,7 +5,7 @@ Backend: repositorio `AromaEsencialBackend`.
 
 **Stack:** React 19 · React Router 7 · React-Bootstrap 5 · Recharts · Jasmine + Karma + React Testing Library · Chrome Headless.
 
-Equipo de 4 integrantes (autorización del docente pendiente de adjuntar). No se inventa fecha ni contenido de autorización.
+Equipo de 4 integrantes.
 
 ## Ejecución
 

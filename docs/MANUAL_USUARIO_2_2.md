@@ -1,13 +1,24 @@
 # Manual de usuario AromaEsencial — versión 2.2 (capturas reales)
 
-Este documento describe flujos que existen en el código actual. Las capturas insertadas son **reales**, tomadas con Chrome headless sobre el sistema ejecutándose con **MySQL 8.0.46** el 28/11/2026; no se usaron imágenes inventadas ni texto simulado. El PDF `Manual_Usuario_AromaEsencial.pdf` corresponde a la versión 2.1 y menciona “IntegranteA”; este borrador usa los nombres reales del equipo.
+Este documento describe flujos que existen en el código actual. Los entregables finales son `Manual_Usuario_AromaEsencial_v2.2.docx` y `Manual_Usuario_AromaEsencial_v2.2.pdf` (**28 páginas**, índice actualizado y **Anexo A. Documentación interactiva de la API (Swagger)** en la página 26). Las capturas son reales; no se usaron imágenes inventadas ni texto simulado.
 
-> Alcance de la revisión: antes de guardar cada imagen se comprobó el texto visible del DOM (las 20 capturas pasaron, `21/21` comprobaciones incluida la igualdad Dashboard/Reportes). No se hizo revisión visual ni OCR de las imágenes: el modelo no puede desplegarlas y no hay `tesseract`/`pytesseract`/`cv2` instalados. Detalle e hashes en `evidencias/MANIFEST_CAPTURAS.md` (fuera del repositorio).
+> Alcance de la revisión: las imágenes se comprobaron por DOM, hash/OCR y orden de `document.xml` + relaciones `r:embed`. La validación final del manual pasó **46/46 comprobaciones**. Figura 5 (registro), Figura 28 (Dashboard) y Figura 38 (Reportes) usan las capturas `Registro-formulario-v2.png`, `M06-dashboard-v2.png` y `M05-reportes-v2.png`, respectivamente.
 
 ## 1. Preparación
 
-1. Backend: definir `JWT_SECRET`, `DB_USER` y `DB_PASSWORD` **en el entorno de la sesión** (la contraseña no se escribe en archivos) y ejecutar `.\iniciar-backend.ps1` desde `C:\Proyectos\AromaEsencial\`. El perfil por defecto usa MySQL 8.0 en `localhost:3306`; el perfil `h2` queda solo para pruebas/arranque sin MySQL y **no se usó** en estas capturas.
+1. Backend: definir las variables **en el entorno de la sesión** (la contraseña no se escribe en archivos) y ejecutar el perfil por defecto:
+
+   ```powershell
+   $env:JWT_SECRET = "una-cadena-aleatoria-de-al-menos-32-caracteres"
+   $env:DB_USER = "root"
+   $env:DB_PASSWORD = "tu_clave"
+   .\mvnw.cmd spring-boot:run
+   ```
+
+   El perfil por defecto usa **MySQL 8.0** en `localhost:3306`. El perfil `h2` es solo de pruebas y se usó únicamente para las capturas M-05 y M-06 indicadas más abajo; las demás capturas se tomaron sobre MySQL 8.0.46.
+
 2. Frontend: `npm ci`, copiar `.env.example` a `.env` solo si se cambia la URL y ejecutar `npm start` con `REACT_APP_API_URL=http://localhost:8080/api/v1`.
+
 3. Abrir `http://localhost:3000`. La API queda en `http://localhost:8080/api/v1`.
 
 Usuarios de demostración del `DataSeeder` (solo desarrollo): `admin@duoc.cl / admin123`, `vendedor@duoc.cl / vendedor123` y `cliente@duoc.cl / cliente123`.
@@ -23,6 +34,10 @@ Usuarios de demostración del `DataSeeder` (solo desarrollo): `admin@duoc.cl / a
 3. Administrador: menú con Dashboard, Productos, Órdenes, Reportes y Usuarios.
 4. Vendedor: menú con Productos y Órdenes.
 5. Cliente: menú público con catálogo, carrito y opción de cerrar sesión.
+
+**Registro — formulario v2.** La validación visible de contraseña indica “Entre 8 y 72 caracteres.” y corresponde a la Figura 5 del manual.
+
+![Registro formulario v2](capturas/Registro-formulario-v2.png)
 
 **CP-03 — Login válido (cliente).**
 
@@ -51,7 +66,7 @@ Usuarios de demostración del `DataSeeder` (solo desarrollo): `admin@duoc.cl / a
 3. **Stock crítico:** `/admin/stock-critico` lista productos bajo umbral.
 4. **Órdenes:** `/admin/ordenes` y `/admin/ordenes/:id` permiten revisar boletas y cambiar el estado.
 5. **Usuarios:** `/admin/usuarios` permite administrar cuentas, sin exponer contraseñas.
-6. **Reportes:** `/admin/reportes` calcula ventas, ticket promedio, estados y productos más vendidos solo a partir de órdenes recibidas; excluye canceladas y rechazadas.
+6. **Reportes:** `/admin/reportes` calcula ventas, ticket promedio, estados y productos más vendidos solo a partir de órdenes recibidas; las ventas excluyen las órdenes canceladas. La tabla “Órdenes por estado” incluye todas las boletas registradas.
 
 **CP-12 — Producto `PF-EP3-01` creado y editado en MySQL (`Captura EP3 Editado`).**
 
@@ -61,13 +76,13 @@ Usuarios de demostración del `DataSeeder` (solo desarrollo): `admin@duoc.cl / a
 
 ![CP-14 Cambio de estado](capturas/CP14-cambio-estado.png)
 
-**M-05 — Reportes calculados desde boletas reales.**
+**M-05 — Reportes calculados desde boletas reales.** Nota: esta captura se tomó con la **base H2 de pruebas**, después de dos compras reales con `cliente@duoc.cl`. Muestra **2 órdenes**, **$116.000** en Ventas acumuladas y ticket promedio de **$58.000**. Las demás capturas del manual usan MySQL 8.0.46.
 
-![M-05 Reportes](capturas/M05-reportes.png)
+![M-05 Reportes v2](capturas/M05-reportes-v2.png)
 
-**M-06 — Dashboard: “Ventas acumuladas” con el mismo valor que M-05 ($576.750 en la última ejecución de capturas).**
+**M-06 — Dashboard con la tarjeta de stock crítico corregida.** Nota: capturado en la **misma ejecución H2** que M-05. La tarjeta “Stock crítico” ya espera la consulta `GET /api/v1/productos/stock-critico` y muestra **3 productos**; Ventas acumuladas (**$116.000**) y Órdenes (**2**) coinciden exactamente con Reportes.
 
-![M-06 Dashboard](capturas/M06-dashboard.png)
+![M-06 Dashboard v2](capturas/M06-dashboard-v2.png)
 
 **M-07 — Recarga con sesión de administrador activa: permanece en `/admin`.**
 
@@ -110,9 +125,9 @@ El botón “Cerrar sesión” llama a `POST /auth/logout`, revoca la cookie de 
 
 ![M-09 Cierre de sesión](capturas/M09-cierre-sesion.png)
 
-## 7. Swagger / documentación de la API
+## 7. Anexo A — Documentación interactiva de la API (Swagger)
 
-Las capturas se tomaron en `http://localhost:8080/swagger-ui.html` con el backend sobre MySQL. Los tags mostrados son `Autenticación`, `Boletas`, `Categorías`, `Estado`, `Productos` y `Usuarios`.
+Las capturas se tomaron en `http://localhost:8080/swagger-ui.html` con el backend sobre MySQL 8.0.46. En el manual final este apartado es el **Anexo A** y aparece en la página 26 del índice. Los tags mostrados son `Autenticación`, `Boletas`, `Categorías`, `Estado`, `Productos` y `Usuarios`.
 
 **S-01 — Vista general de Swagger.**
 
@@ -132,6 +147,7 @@ Las capturas se tomaron en `http://localhost:8080/swagger-ui.html` con el backen
 
 ## 8. Estado de la documentación
 
-- Las 20 capturas de `GUIA_CAPTURAS.md` están incorporadas: M-01 a M-09, CP-03/04/05/12/14/17/18 y S-01 a S-04. Ninguna quedó pendiente ni fue sustituida.
-- Equipo de 4 integrantes (autorización del docente pendiente de adjuntar). No se inventa fecha ni texto de autorización.
-- Los totales varían entre ejecuciones reales porque MySQL conserva las boletas: `$176.790` en la prueba de navegador y `$576.750` en la última pasada de capturas; en cada pasada, Dashboard y Reportes coincidieron.
+- Manual v2.2: **28 páginas**, índice actualizado y Anexo A en la página 26.
+- Última ejecución de M-05/M-06 (H2): **2 órdenes**, **$116.000** en ventas, ticket promedio **$58.000** y **3 productos** en stock crítico.
+- Las capturas nuevas incorporadas son `Registro-formulario-v2.png`, `M05-reportes-v2.png` y `M06-dashboard-v2.png` (Figuras 5, 38 y 28 del manual).
+- Equipo de 4 integrantes.

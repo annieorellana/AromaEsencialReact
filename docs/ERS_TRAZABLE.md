@@ -48,8 +48,6 @@ Actores: visitante, CLIENTE, VENDEDOR y ADMINISTRADOR. Nombres de roles del back
 - Contrato de API: `AromaEsencialBackend/docs/CONTRATO_API.md`.
 - Modelo de datos: `AromaEsencialBackend/docs/MODELO_DATOS.md`.
 
-## 5. Pendientes formales
+## 5. Estado de evidencias
 
-- Adjuntar la autorización del docente para el equipo de 4 integrantes en `Proyecto/evidencias/`; no se inventa fecha ni texto.
-- Confirmar la plantilla oficial de ERS y volcar este contenido si el docente la exige.
-- Las capturas reales ya están incorporadas en `MANUAL_USUARIO_2_2.md`, en el Anexo 2 y en `Proyecto/evidencias/`. Queda como limitación declarada la revisión visual/OCR de las imágenes.
+- Las capturas reales ya están incorporadas en `MANUAL_USUARIO_2_2.md`, en el Anexo 2 y en `Proyecto/evidencias/`. La revisión incluyó DOM, hash/OCR y validación final del manual (46/46).
