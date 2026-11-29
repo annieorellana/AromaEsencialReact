@@ -39,7 +39,7 @@ function AdminDashboard() {
   const [errorUsuarios, setErrorUsuarios] = useState('');
   const [cargandoUsuarios, setCargandoUsuarios] = useState(true);
 
-  const stockCritico = obtenerProductosStockCritico();
+  const [stockCritico, setStockCritico] = useState([]);
 
   // ========================================
   // CONSULTAR USUARIOS DESDE MYSQL
@@ -73,6 +73,35 @@ function AdminDashboard() {
     }
 
     cargarUsuarios();
+
+    return () => {
+      activo = false;
+    };
+  }, []);
+
+  // ========================================
+  // CONSULTAR STOCK CRÍTICO DESDE SPRING BOOT
+  // ========================================
+
+  useEffect(() => {
+    let activo = true;
+
+    async function cargarStockCritico() {
+      try {
+        const resultado = await obtenerProductosStockCritico();
+
+        if (activo) {
+          setStockCritico(resultado);
+        }
+
+      } catch (error) {
+        if (activo) {
+          setStockCritico([]);
+        }
+      }
+    }
+
+    cargarStockCritico();
 
     return () => {
       activo = false;
