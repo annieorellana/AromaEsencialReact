@@ -27,7 +27,6 @@ Las salidas están en `C:\Proyectos\AromaEsencial\backend-test-final.txt`, `fron
 
 - `npm audit` informa 38 vulnerabilidades; no se afirma que estén resueltas.
 - Las 20 capturas de `GUIA_CAPTURAS.md` ya están tomadas sobre MySQL 8.0 e incorporadas al manual y al Anexo 2; no quedó ninguna pendiente ni se sustituyó por texto. No se hizo revisión visual ni OCR: solo se verificó el DOM al capturar y la integridad de los archivos.
-- Sigue pendiente únicamente la autorización del docente para el equipo de 4 integrantes. No se inventa fecha ni contenido.
 - Los cambios de esta revisión se publican en `main` en ambos repositorios y los zips se regeneran con `git archive main`.
 - El PDF de manual 2.1 no tiene DOCX fuente y contiene “IntegranteA”; la versión 2.2 se documenta desde `MANUAL_USUARIO_2_2.md` sin reclamar un fuente inexistente.
 
@@ -35,4 +34,4 @@ Las salidas están en `C:\Proyectos\AromaEsencial\backend-test-final.txt`, `fron
 
 Anastasia Orellana (base backend y README), Tamara Gutiérrez (integración catálogo, CRUD usuarios y pruebas), Martina Aedo (boletas, vendedor, dashboard, PRs y merges) y Natalia Yañez (JWT, roles, sesiones y rutas protegidas).
 
-Equipo de 4 integrantes (autorización del docente pendiente de adjuntar).
+Equipo de 4 integrantes.
