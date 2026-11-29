@@ -1,6 +1,6 @@
 # ERS trazable de AromaEsencial (borrador derivado del código)
 
-Este ERS no sustituye la plantilla oficial del docente. Registra requisitos verificables en el código y en las salidas de prueba reales. La plantilla definitiva queda pendiente de confirmación.
+Este ERS no sustituye la plantilla oficial del docente. Registra requisitos verificables en el código y en las salidas de prueba reales.
 
 ## 1. Alcance
 
