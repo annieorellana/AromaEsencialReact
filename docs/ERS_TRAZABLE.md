@@ -40,13 +40,16 @@ Actores: visitante, CLIENTE, VENDEDOR y ADMINISTRADOR. Nombres de roles del back
 
 ## 4. Trazabilidad de entrega
 
-- Backend: rama `fix/seguridad-backend`; salida final `.\mvnw.cmd -B clean test` → 71 pruebas, 0 fallos, 0 errores, `BUILD SUCCESS`.
-- Frontend: rama `feat/sesion-frontend`; `npm test` → `TOTAL: 22 SUCCESS`; `npm run build` → `Compiled successfully.`
+- Base de datos de la ejecución final: MySQL 8.0.46, base `aromaesencial`, verificación cruda en `evidencias\mysql-verificacion.txt`. H2 se usa solo en pruebas unitarias.
+- Backend: `main`; salida final `.\mvnw.cmd -B clean test` → 71 pruebas, 0 fallos, 0 errores, `BUILD SUCCESS`.
+- Frontend: `main`; `npm test` → `TOTAL: 22 SUCCESS`; `npm run build` → `Compiled successfully.`
+- Pruebas reales sobre MySQL: API 21 OK / 0 FAIL; navegador 14 OK / 0 FAIL.
+- Capturas reales: M-01 a M-09, CP-03/04/05/12/14/17/18 y S-01 a S-04 (20 PNG, `guias-capturas.log` → 21/21 OK). Detalle en `MANIFEST_CAPTURAS.md`.
 - Contrato de API: `AromaEsencialBackend/docs/CONTRATO_API.md`.
 - Modelo de datos: `AromaEsencialBackend/docs/MODELO_DATOS.md`.
 
 ## 5. Pendientes formales
 
-- Adjuntar evidencia de autorización del docente para equipo de 4 integrantes en `Proyecto/evidencias/`.
+- Adjuntar la autorización del docente para el equipo de 4 integrantes en `Proyecto/evidencias/`; no se inventa fecha ni texto.
 - Confirmar la plantilla oficial de ERS y volcar este contenido si el docente la exige.
-- Completar capturas reales listadas en `Proyecto/evidencias/README.md` y en `MANUAL_USUARIO_2_2.md`.
+- Las capturas reales ya están incorporadas en `MANUAL_USUARIO_2_2.md`, en el Anexo 2 y en `Proyecto/evidencias/`. Queda como limitación declarada la revisión visual/OCR de las imágenes.

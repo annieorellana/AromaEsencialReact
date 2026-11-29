@@ -5,7 +5,7 @@ Backend: repositorio `AromaEsencialBackend`.
 
 **Stack:** React 19 · React Router 7 · React-Bootstrap 5 · Recharts · Jasmine + Karma + React Testing Library · Chrome Headless.
 
-Equipo de 4 integrantes, con autorización del docente. La evidencia de autorización se solicita en `Proyecto/evidencias/`; no se inventa fecha ni contenido.
+Equipo de 4 integrantes (autorización del docente pendiente de adjuntar). No se inventa fecha ni contenido de autorización.
 
 ## Ejecución
 
@@ -42,6 +42,9 @@ Resultado real de la verificación final:
 |---|---|
 | `npm test` | `TOTAL: 22 SUCCESS` |
 | `npm run build` | `Compiled successfully.` |
+| Prueba API sobre MySQL 8.0.46 | 21 OK, 0 FAIL |
+| Prueba en navegador sobre MySQL | 14 OK, 0 FAIL |
+| Capturas de `GUIA_CAPTURAS.md` | 20 PNG reales; 21/21 comprobaciones |
 
 Cobertura informada por Karma en esa misma ejecución:
 
@@ -86,4 +89,4 @@ La trazabilidad de autores también está en `.mailmap` y en `docs/DIVISION_EQUI
 - `docs/SESION_ROLES.md`
 - `docs/PRUEBAS.md`
 - `docs/DIVISION_EQUIPO.md`
-- `docs/MANUAL_USUARIO_2_2.md` (flujos reales; capturas pendientes marcadas explícitamente)
+- `docs/MANUAL_USUARIO_2_2.md` (flujos reales con las 20 capturas tomadas sobre MySQL, copiadas en `docs/capturas/`; detalle en `MANIFEST_CAPTURAS.md` de `Proyecto/evidencias/`)
